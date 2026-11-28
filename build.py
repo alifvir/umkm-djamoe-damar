@@ -1038,9 +1038,9 @@ def siapkan_event():
     return hasil
 
 
-def kartu_event(e):
-    return f"""<figure class="event-kartu">
-  <a class="event-kartu__tautan" href="/{e['berkas']}" target="_blank" rel="noopener">
+def kartu_event(e, kelas="event-foto"):
+    return f"""<figure class="{kelas}">
+  <a class="{kelas}__tautan" href="/{e['berkas']}" data-lightbox data-judul="{escape(e['judul'])}" target="_blank" rel="noopener">
     <img src="/{e['berkas']}" alt="{escape(e['alt'])}" width="{e['w']}" height="{e['h']}" loading="lazy" decoding="async">
   </a>
   <figcaption><strong>{escape(e['judul'])}</strong><span>{escape(e['ket'])}</span></figcaption>
@@ -1048,22 +1048,37 @@ def kartu_event(e):
 
 
 def halaman_event(event):
-    momen = "\n".join(kartu_event(e) for e in event if e["grup"] == "momen")
-    dokumen = "\n".join(kartu_event(e) for e in event if e["grup"] == "dokumen")
+    per = {e["slug"]: e for e in event}
+    utama = per["event-juara-3-bfi"]
+    momen = "\n".join(kartu_event(per[k]) for k in ("event-piagam-inkubasi", "event-sertifikat-bfi"))
+    dokumen = "\n".join(kartu_event(e, "event-dok") for e in event if e["grup"] == "dokumen")
     return kepala(
         "Event dan penghargaan Djamoe Damar",
         "Foto event dan penghargaan Djamoe Damar: Wisuda Inkubasi & E-Hub Dinas Koperasi dan Usaha Mikro Kab. Tangerang, Juara 3 Pendampingan Literasi Keuangan, dan workshop KaTa Kreatif.",
         "event",
         "/event/",
     ) + f"""
-<div class="page-head">
-  <div class="wrap">
-    <p class="label" data-nomor="01">Event</p>
-    <h1>Djamoe Damar di pelatihan dan acara UMKM.</h1>
-    <p>Dokumentasi pelatihan, Wisuda Inkubasi &amp; E-Hub Dinas Koperasi dan Usaha Mikro Kab. Tangerang, dan penghargaan yang diikuti {escape(SITE["pemilik"])}. Ketuk foto untuk membuka ukuran penuh.</p>
+<section class="event-hero">
+  <div class="wrap event-hero__isi">
+    <div class="event-hero__teks">
+      <p class="label" data-nomor="01">Event</p>
+      <h1>Dari dapur rumahan ke panggung UMKM.</h1>
+      <p>Pelatihan, Wisuda Inkubasi &amp; E-Hub Dinas Koperasi dan Usaha Mikro Kab. Tangerang, dan penghargaan yang diikuti {escape(SITE["pemilik"])}. Ketuk foto untuk memperbesar.</p>
+      <ul class="event-ringkas">
+        <li><strong>2026</strong><span>Wisuda Inkubasi &amp; E-Hub, Juara 3 literasi keuangan</span></li>
+        <li><strong>2025</strong><span>Penyuluhan keamanan pangan</span></li>
+        <li><strong>2024</strong><span>Workshop KaTa Kreatif</span></li>
+      </ul>
+    </div>
+    <figure class="event-utama">
+      <a class="event-utama__tautan" href="/{utama['berkas']}" data-lightbox data-judul="{escape(utama['judul'])}" target="_blank" rel="noopener">
+        <img src="/{utama['berkas']}" alt="{escape(utama['alt'])}" width="{utama['w']}" height="{utama['h']}" fetchpriority="high" decoding="async">
+      </a>
+      <figcaption><strong>{escape(utama['judul'])}</strong><span>{escape(utama['ket'])}</span></figcaption>
+    </figure>
   </div>
-</div>
-<section class="event">
+</section>
+<section class="event-bagian">
   <div class="wrap">
     <div class="kepala-bagian">
       <div>
@@ -1071,21 +1086,27 @@ def halaman_event(event):
         <h2>Di panggung dan di ruang pelatihan.</h2>
       </div>
     </div>
-    <div class="event-grid">
+    <div class="event-momen">
 {momen}
     </div>
   </div>
 </section>
-<section class="event event--dokumen">
+<section class="event-bagian event-bagian--dokumen">
   <div class="wrap">
     <div class="kepala-bagian">
       <div>
         <p class="label" data-nomor="03">Piagam dan sertifikat</p>
         <h2>Penghargaan yang sudah diterima.</h2>
       </div>
+      <p class="kepala-bagian__teks">Dokumen asli, difoto apa adanya. Ketuk untuk memperbesar.</p>
     </div>
-    <div class="event-grid event-grid--dokumen">
+    <div class="event-dokumen">
 {dokumen}
+      <div class="event-dok event-dok--catatan">
+        <p class="label label--terang" data-nomor="04">Legalitas</p>
+        <h3>Sertifikat halal dan merek ada di halaman Tentang.</h3>
+        <a class="tombol tombol--terang tombol--kecil" href="/tentang/#legalitas">Lihat legalitas</a>
+      </div>
     </div>
   </div>
 </section>
@@ -1100,6 +1121,11 @@ def halaman_event(event):
     </div>
   </div>
 </section>
+<dialog class="lightbox" data-lightbox-dialog aria-label="Foto diperbesar">
+  <button class="lightbox__tutup" type="button" data-lightbox-tutup>Tutup</button>
+  <img src="data:," alt="" width="1200" height="800" data-lightbox-img>
+  <p data-lightbox-cap></p>
+</dialog>
 """ + kaki()
 
 

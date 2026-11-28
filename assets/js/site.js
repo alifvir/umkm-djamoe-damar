@@ -41,3 +41,25 @@
     if (window.innerWidth >= 960) tutup();
   });
 })();
+
+// Lightbox foto di halaman event. Tanpa JS, tautan membuka berkas gambar.
+(function () {
+  var dialog = document.querySelector("[data-lightbox-dialog]");
+  if (!dialog || typeof dialog.showModal !== "function") return;
+  var img = dialog.querySelector("[data-lightbox-img]");
+  var cap = dialog.querySelector("[data-lightbox-cap]");
+
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a[data-lightbox]");
+    if (a) {
+      e.preventDefault();
+      var kecil = a.querySelector("img");
+      img.src = a.getAttribute("href");
+      img.alt = kecil ? kecil.alt : "";
+      cap.textContent = a.getAttribute("data-judul") || "";
+      dialog.showModal();
+      return;
+    }
+    if (e.target === dialog || e.target.closest("[data-lightbox-tutup]")) dialog.close();
+  });
+})();
