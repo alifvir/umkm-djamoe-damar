@@ -992,8 +992,8 @@ def halaman_kontak():
 
 EVENT_FOTO = [
     {"grup": "momen", "src": "penyerahan-piagam-inkubasi.jpeg", "slug": "event-piagam-inkubasi",
-     "judul": "Penyerahan piagam Program Inkubasi Usaha Mikro 2026",
-     "ket": "Piagam diserahkan di panggung acara inkubasi usaha mikro.",
+     "judul": "Wisuda Inkubasi & E-Hub",
+     "ket": "Penyerahan piagam di Wisuda Inkubasi & E-Hub Dinas Koperasi dan Usaha Mikro Kab. Tangerang.",
      "alt": "Dua perempuan berkerudung memegang piagam penghargaan berbingkai di atas panggung dengan latar ungu bertuliskan Inkubasi"},
     {"grup": "momen", "src": "penyerahan-juara-3-bfi.jpeg", "slug": "event-juara-3-bfi",
      "judul": "Juara 3 Pendampingan Literasi Keuangan",
@@ -1048,7 +1048,7 @@ def halaman_event(event):
     dokumen = "\n".join(kartu_event(e) for e in event if e["grup"] == "dokumen")
     return kepala(
         "Event dan penghargaan Djamoe Damar",
-        "Foto event dan penghargaan Djamoe Damar: Program Inkubasi Usaha Mikro 2026, Juara 3 Pendampingan Literasi Keuangan, dan workshop KaTa Kreatif.",
+        "Foto event dan penghargaan Djamoe Damar: Wisuda Inkubasi & E-Hub Dinas Koperasi dan Usaha Mikro Kab. Tangerang, Juara 3 Pendampingan Literasi Keuangan, dan workshop KaTa Kreatif.",
         "event",
         "/event/",
     ) + f"""
@@ -1056,7 +1056,7 @@ def halaman_event(event):
   <div class="wrap">
     <p class="label" data-nomor="01">Event</p>
     <h1>Djamoe Damar di pelatihan dan acara UMKM.</h1>
-    <p>Dokumentasi pelatihan, inkubasi usaha, dan penghargaan yang diikuti {escape(SITE["pemilik"])}. Ketuk foto untuk membuka ukuran penuh.</p>
+    <p>Dokumentasi pelatihan, Wisuda Inkubasi &amp; E-Hub Dinas Koperasi dan Usaha Mikro Kab. Tangerang, dan penghargaan yang diikuti {escape(SITE["pemilik"])}. Ketuk foto untuk membuka ukuran penuh.</p>
   </div>
 </div>
 <section class="event">
