@@ -46,7 +46,7 @@ Tiga warna inti (krem, hijau, kuning kunyit) plus satu aksen (merah damar). Mera
 
 ## Aturan yang dipegang
 
-- Tagline merek: "Minum jamu praktis, tinggal glek-glek!" Ditaruh sebagai kicker Gloock merah damar di atas judul hero, bukan slogan berulang di tiap bagian.
+- Tagline merek (teks pemilik, "tagline baru.txt"): "Jamu Tradisional, kini lebih praktis!" sebagai kicker hero dan judul beranda; "Djamoe damar,praktis, tinggal glek glek!" di footer. Bukan slogan berulang di tiap bagian.
 - Diferensiasi produk yang dipakai di teks: tanpa bubuk, tanpa pemanis buatan, rempah asli direbus sendiri. Klaim ini dari pemilik; jangan menambah klaim lain (pengawet, organik, khasiat) tanpa konfirmasi.
 - Tidak ada statistik, jumlah pelanggan, atau testimoni karangan. Kutipan diambil dari tangkapan layar chat pelanggan yang diberikan pemilik toko, tanpa foto dan tanpa nama lengkap.
 - Foto produk adalah foto asli botol Djamoe Damar. Logo memakai berkas logo asli yang diberikan.

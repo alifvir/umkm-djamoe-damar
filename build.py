@@ -472,6 +472,7 @@ def kepala(judul, deskripsi, aktif, kanonikal=""):
       <ul>
         {nav_aktif(aktif, "varian", "/menu/", "Varian dan harga")}
         {nav_aktif(aktif, "cara", "/#cara-order", "Cara pesan")}
+        {nav_aktif(aktif, "event", "/event/", "Event")}
         {nav_aktif(aktif, "tentang", "/tentang/", "Tentang")}
         {nav_aktif(aktif, "kontak", "/kontak/", "Kontak")}
       </ul>
@@ -494,6 +495,7 @@ def kaki():
     <div class="site-foot__atas">
       <div class="site-foot__merek">
         <img src="/assets/img/logo.webp" alt="Logo Djamoe Damar" width="84" height="70" loading="lazy" decoding="async">
+        <p class="site-foot__tagline">Djamoe damar,praktis, tinggal glek glek!</p>
         <p>Jamu botolan 250 ml, diracik {escape(SITE["pemilik"])} di {escape(SITE["alamat_pendek"])}. Sejak {SITE["sejak"]}.</p>
       </div>
       <div>
@@ -501,6 +503,7 @@ def kaki():
         <ul>
           <li><a href="/menu/">Varian dan harga</a></li>
           <li><a href="/#cara-order">Cara pesan</a></li>
+          <li><a href="/event/">Event</a></li>
           <li><a href="/tentang/">Tentang</a></li>
           <li><a href="/tentang/#legalitas">Legalitas</a></li>
           <li><a href="/kontak/">Kontak dan pembayaran</a></li>
@@ -582,17 +585,18 @@ def halaman_beranda(foto, testimoni):
 </figure>""" for t in testimoni
     )
     return kepala(
-        "Djamoe Damar, jamu botolan segar tanpa bubuk dari Talaga Bestari",
-        f"{JUMLAH_VARIAN} varian jamu botolan 250 ml, Rp10.000 per botol. Tanpa bubuk dan pemanis buatan, dibuat segar setelah pesanan masuk, diracik Mama Damar di Talaga Bestari. Ambil di kios atau kirim lewat ojek online.",
+        "Djamoe Damar: Jamu Tradisional, kini lebih praktis!",
+        "13 varian jamu segar dalam botol 250ml. Diracik dari bahan-bahan pilihan, tanpa bubuk dan pemanis buatan.",
         "beranda",
         "/",
     ) + f"""
 <section class="hero">
   <div class="wrap hero__isi">
     <div class="hero__teks">
-      <p class="hero__tagline">Minum jamu praktis, tinggal glek-glek!</p>
+      <p class="hero__tagline">Jamu Tradisional, kini lebih praktis!</p>
       <h1>Jamu segar dari Talaga Bestari, <span>tanpa bubuk dan pemanis buatan.</span></h1>
-      <p>{JUMLAH_VARIAN} varian, {rupiah(HARGA)} per botol {ISI}. Rempah asli direbus dan diracik {escape(SITE["pemilik"])} setelah pesanan masuk, lalu disegel. Ambil di kios Talaga Bestari atau kirim lewat ojek online.</p>
+      <p>13 varian jamu segar dalam botol 250ml. Diracik dari bahan-bahan pilihan, tanpa bubuk dan pemanis buatan.</p>
+      <p class="hero__harga">{rupiah(HARGA)} per botol {ISI}. Ambil di kios Talaga Bestari atau kirim lewat ojek online.</p>
       <div class="hero__aksi">
         {tombol_order("tombol", "Pesan lewat WhatsApp")}
         <a class="tombol tombol--outline" href="/menu/">Lihat {JUMLAH_VARIAN} varian</a>
@@ -986,6 +990,115 @@ def halaman_kontak():
 """ + kaki()
 
 
+EVENT_FOTO = [
+    {"grup": "momen", "src": "penyerahan-piagam-inkubasi.jpeg", "slug": "event-piagam-inkubasi",
+     "judul": "Penyerahan piagam Program Inkubasi Usaha Mikro 2026",
+     "ket": "Piagam diserahkan di panggung acara inkubasi usaha mikro.",
+     "alt": "Dua perempuan berkerudung memegang piagam penghargaan berbingkai di atas panggung dengan latar ungu bertuliskan Inkubasi"},
+    {"grup": "momen", "src": "penyerahan-juara-3-bfi.jpeg", "slug": "event-juara-3-bfi",
+     "judul": "Juara 3 Pendampingan Literasi Keuangan",
+     "ket": "Menerima papan hadiah Juara 3 senilai satu juta rupiah dari BFI Finance, Tangerang, 26 Juni 2026.",
+     "alt": "Dua perempuan memegang papan hadiah Juara 3 senilai satu juta rupiah di depan spanduk Digitalisasi Cerdas UMKM Siap Naik Kelas"},
+    {"grup": "momen", "src": "foto-sertifikat-bfi.jpeg", "slug": "event-sertifikat-bfi", "potong": (0, 0, 899, 790),
+     "judul": "Menerima sertifikat peserta pelatihan",
+     "ket": "Foto bersama pendamping BFI Finance usai pelatihan literasi keuangan.",
+     "alt": "Dua perempuan tersenyum memegang sertifikat penghargaan di depan spanduk Pendampingan Literasi Keuangan"},
+    {"grup": "dokumen", "src": "piagam-inkubasi-usaha-mikro-2026.jpeg", "slug": "event-dok-inkubasi",
+     "judul": "Piagam Program Inkubasi Usaha Mikro 2026",
+     "ket": "Dari Dinas Koperasi dan Usaha Mikro Kabupaten Tangerang, 26 November 2026.",
+     "alt": "Piagam penghargaan Program Inkubasi Usaha Mikro 2026 dari Dinas Koperasi dan Usaha Mikro Kabupaten Tangerang atas nama Mukilah"},
+    {"grup": "dokumen", "src": "papan-juara-3-bfi.jpeg", "slug": "event-dok-juara-3",
+     "judul": "Juara 3 Pendampingan Literasi Keuangan",
+     "ket": "Hadiah satu juta rupiah dari PT BFI Finance Indonesia Tbk.",
+     "alt": "Papan hadiah Juara 3 Pendampingan Literasi Keuangan senilai satu juta rupiah dari BFI Finance"},
+    {"grup": "dokumen", "src": "sertifikat-literasi-keuangan-bfi.jpeg", "slug": "event-dok-literasi",
+     "judul": "Sertifikat Pendampingan Literasi Keuangan",
+     "ket": "Peserta pelatihan dari PT BFI Finance Indonesia Tbk, Tangerang, 26 Juni 2026.",
+     "alt": "Sertifikat penghargaan BFI Finance atas nama Mukilah sebagai peserta pelatihan Pendampingan Literasi Keuangan Tangerang"},
+    {"grup": "dokumen", "src": "sertifikat-workshop-kata-kreatif-2024.jpeg", "slug": "event-dok-kata-kreatif",
+     "judul": "Workshop KaTa Kreatif 2024",
+     "ket": "Sertifikat peserta dari Kemenparekraf, Kabupaten Tangerang, 14 September 2024.",
+     "alt": "Sertifikat peserta Workshop KaTa Kreatif 2024 atas nama Mukilah dari Kementerian Pariwisata dan Ekonomi Kreatif"},
+]
+
+
+def siapkan_event():
+    hasil = []
+    for e in EVENT_FOTO:
+        im = Image.open(os.path.join(SRC, "event", e["src"])).convert("RGB")
+        if e.get("potong"):
+            im = im.crop(e["potong"])
+        im.thumbnail((1200, 1200), Image.LANCZOS)
+        im.save(os.path.join(IMG, e["slug"] + ".webp"), "WEBP", quality=80, method=6)
+        hasil.append(dict(e, berkas="assets/img/%s.webp" % e["slug"], w=im.width, h=im.height))
+    return hasil
+
+
+def kartu_event(e):
+    return f"""<figure class="event-kartu">
+  <a class="event-kartu__tautan" href="/{e['berkas']}" target="_blank" rel="noopener">
+    <img src="/{e['berkas']}" alt="{escape(e['alt'])}" width="{e['w']}" height="{e['h']}" loading="lazy" decoding="async">
+  </a>
+  <figcaption><strong>{escape(e['judul'])}</strong><span>{escape(e['ket'])}</span></figcaption>
+</figure>"""
+
+
+def halaman_event(event):
+    momen = "\n".join(kartu_event(e) for e in event if e["grup"] == "momen")
+    dokumen = "\n".join(kartu_event(e) for e in event if e["grup"] == "dokumen")
+    return kepala(
+        "Event dan penghargaan Djamoe Damar",
+        "Foto event dan penghargaan Djamoe Damar: Program Inkubasi Usaha Mikro 2026, Juara 3 Pendampingan Literasi Keuangan, dan workshop KaTa Kreatif.",
+        "event",
+        "/event/",
+    ) + f"""
+<div class="page-head">
+  <div class="wrap">
+    <p class="label" data-nomor="01">Event</p>
+    <h1>Djamoe Damar di pelatihan dan acara UMKM.</h1>
+    <p>Dokumentasi pelatihan, inkubasi usaha, dan penghargaan yang diikuti {escape(SITE["pemilik"])}. Ketuk foto untuk membuka ukuran penuh.</p>
+  </div>
+</div>
+<section class="event">
+  <div class="wrap">
+    <div class="kepala-bagian">
+      <div>
+        <p class="label" data-nomor="02">Momen</p>
+        <h2>Di panggung dan di ruang pelatihan.</h2>
+      </div>
+    </div>
+    <div class="event-grid">
+{momen}
+    </div>
+  </div>
+</section>
+<section class="event event--dokumen">
+  <div class="wrap">
+    <div class="kepala-bagian">
+      <div>
+        <p class="label" data-nomor="03">Piagam dan sertifikat</p>
+        <h2>Penghargaan yang sudah diterima.</h2>
+      </div>
+    </div>
+    <div class="event-grid event-grid--dokumen">
+{dokumen}
+    </div>
+  </div>
+</section>
+<section class="pita pita--ringkas">
+  <div class="wrap pita__isi">
+    <div>
+      <h2>Mau coba jamunya?</h2>
+    </div>
+    <div class="pita__aksi">
+      <p>Pesan lewat WhatsApp, jamu dibuat setelah pesanan masuk.</p>
+      {tombol_order("tombol tombol--terang", "Pesan lewat WhatsApp")}
+    </div>
+  </div>
+</section>
+""" + kaki()
+
+
 def halaman_404():
     return kepala(
         "Halaman tidak ditemukan, Djamoe Damar",
@@ -1015,10 +1128,12 @@ def main():
     foto = siapkan_gambar()
     sertifikat = siapkan_sertifikat()
     testimoni = siapkan_testimoni()
+    event = siapkan_event()
 
     tulis("index.html", halaman_beranda(foto, testimoni))
     tulis("menu/index.html", halaman_menu(foto))
     tulis("tentang/index.html", halaman_tentang(sertifikat))
+    tulis("event/index.html", halaman_event(event))
     tulis("kontak/index.html", halaman_kontak())
     tulis("404.html", halaman_404())
 
@@ -1029,7 +1144,7 @@ def main():
         shutil.copy(os.path.join(ROOT, "assets", sub, nama), tujuan)
 
     if SITE.get("url"):
-        halaman = ["", "menu/", "tentang/", "kontak/"]
+        halaman = ["", "menu/", "event/", "tentang/", "kontak/"]
         urls = "".join(
             "  <url><loc>%s/%s</loc></url>\n" % (SITE["url"].rstrip("/"), h) for h in halaman
         )
@@ -1046,7 +1161,7 @@ def main():
     for akar, _, berkas in os.walk(DIST):
         for b in berkas:
             ukuran += os.path.getsize(os.path.join(akar, b))
-    print("halaman: 5")
+    print("halaman: 6")
     print("berkas: %d, total %.1f KB" % (jumlah, ukuran / 1024))
 
 
