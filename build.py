@@ -228,7 +228,7 @@ TESTIMONI_FOTO = [
 KETENTUAN = [
     ("Pesanan dibuat setelah pembayaran", "Jamu diracik setelah pesanan dan pembayaran dikonfirmasi."),
     ("Botol selalu tersegel", "Kalau segel rusak saat diterima, jangan diminum. Kabari kami lewat WhatsApp."),
-    ("Pengiriman lewat ojek online", "Biaya kirim mengikuti jarak. Bisa juga ambil sendiri di rumah."),
+    ("Pengiriman lewat ojek online", "Sekitar Talaga Bestari diantar langsung ke rumah pelanggan. Di luar itu, kirim lewat ojek online dengan biaya sesuai jarak."),
     ("Varian bisa disesuaikan", "Sebutkan varian dan jumlahnya di WhatsApp, kami balas total dan waktu siapnya."),
 ]
 
@@ -510,7 +510,7 @@ def kaki():
         </ul>
       </div>
       <div>
-        <h2>Ambil di</h2>
+        <h2>Alamat produksi</h2>
         <p>{alamat_html()}</p>
         <ul>
           <li><a href="{escape(SITE["maps"])}">Buka Google Maps</a></li>
@@ -596,7 +596,7 @@ def halaman_beranda(foto, testimoni):
       <p class="hero__tagline">Jamu Tradisional, kini lebih praktis!</p>
       <h1>Jamu segar dari Talaga Bestari, <span>tanpa bubuk dan pemanis buatan.</span></h1>
       <p>13 varian jamu segar dalam botol 250ml. Diracik dari bahan-bahan pilihan, tanpa bubuk dan pemanis buatan.</p>
-      <p class="hero__harga">{rupiah(HARGA)} per botol {ISI}. Ambil di rumah Talaga Bestari atau kirim lewat ojek online.</p>
+      <p class="hero__harga">{rupiah(HARGA)} per botol {ISI}. Warga sekitar Talaga Bestari diantar langsung. Dari luar area, kirim lewat ojek online.</p>
       <div class="hero__aksi">
         {tombol_order("tombol", "Pesan lewat WhatsApp")}
         <a class="tombol tombol--outline" href="/menu/">Lihat {JUMLAH_VARIAN} varian</a>
@@ -645,7 +645,7 @@ def halaman_beranda(foto, testimoni):
       <dl class="pita__daftar">
         <div><dt>Dibuat sesuai pesanan</dt><dd>Jamu baru diracik setelah pesanan dan pembayaran dikonfirmasi.</dd></div>
         <div><dt>Botol tersegel</dt><dd>Setiap botol ditutup rapat. Kalau segel rusak saat diterima, jangan diminum.</dd></div>
-        <div><dt>Ambil atau diantar</dt><dd>Ambil di rumah, atau kirim lewat ojek online dengan biaya sesuai jarak.</dd></div>
+        <div><dt>Diantar atau dikirim</dt><dd>Sekitar Talaga Bestari diantar langsung. Dari luar area, kirim lewat ojek online dengan biaya sesuai jarak.</dd></div>
       </dl>
     </div>
     <figure class="pita__foto">
@@ -717,8 +717,8 @@ def halaman_beranda(foto, testimoni):
       </li>
       <li>
         <div>
-          <h3>Ambil atau kirim</h3>
-          <p>Ambil di rumah {escape(SITE["alamat_pendek"])}, atau minta dikirim lewat ojek online. Biaya kirim sesuai jarak.</p>
+          <h3>Diantar atau dikirim</h3>
+          <p>Pesanan di sekitar {escape(SITE["alamat_pendek"])} diantar langsung ke rumah. Dari luar area, minta dikirim lewat ojek online. Biaya kirim sesuai jarak.</p>
         </div>
       </li>
     </ol>
@@ -729,7 +729,7 @@ def halaman_beranda(foto, testimoni):
   <div class="wrap lokasi__isi">
     <div>
       <p class="label" data-nomor="06">Lokasi dan jam buka</p>
-      <h2>Rumah di Talaga Bestari, buka setiap hari.</h2>
+      <h2>Diracik di rumah Talaga Bestari, buka setiap hari.</h2>
       <address>{alamat_html()}</address>
       <p class="lokasi__jam">{escape(SITE["jam"])}.</p>
       <div class="hero__aksi">
@@ -820,7 +820,7 @@ def halaman_menu(foto):
     <ol class="langkah">
       <li><div><h3>Pilih varian</h3><p>Sebutkan varian dan jumlah botol lewat WhatsApp. Kami balas total dan waktu siapnya.</p></div></li>
       <li><div><h3>Bayar</h3><p>Transfer atau QRIS, lalu kirim bukti. Pesanan mulai dibuat setelah pembayaran masuk.</p></div></li>
-      <li><div><h3>Ambil atau kirim</h3><p>Ambil di rumah Talaga Bestari, atau kirim lewat ojek online.</p></div></li>
+      <li><div><h3>Diantar atau dikirim</h3><p>Sekitar Talaga Bestari diantar langsung. Dari luar area, kirim lewat ojek online.</p></div></li>
     </ol>
   </div>
 </section>
@@ -849,8 +849,8 @@ def halaman_tentang(sertifikat):
     <div class="tentang__teks">
       <p class="label" data-nomor="02">Cara kerja</p>
       <h2>Dibuat segar, praktis dalam botol, pesanan harian.</h2>
-      <p>Jamu diracik setelah pesanan masuk. Setelah dimasak, jamu dibotolkan dan disegel, lalu disiapkan untuk diambil atau dikirim. Pelanggan bisa mengambil di rumah atau meminta dikirim lewat ojek online.</p>
-      <p>Karena dibuat sesuai pesanan, waktu siap bisa berbeda tergantung jumlah pesanan. Konfirmasi lewat WhatsApp sebelum datang ke rumah.</p>
+      <p>Jamu diracik setelah pesanan masuk. Setelah dimasak, jamu dibotolkan dan disegel, lalu disiapkan untuk diantar atau dikirim. Pelanggan di sekitar Talaga Bestari biasanya memesan antar, jadi jamu diantar langsung ke rumah mereka. Dari luar area, jamu dikirim lewat ojek online.</p>
+      <p>Karena dibuat sesuai pesanan, waktu siap bisa berbeda tergantung jumlah pesanan. Konfirmasi pesanan dan alamat antar lewat WhatsApp.</p>
       <ul class="tentang__fakta">
         <li><strong>Halal Indonesia</strong><span>Sertifikat No. {escape(SITE["halal_nomor"])}, terbit {escape(SITE["halal_terbit"])}.</span></li>
         <li><strong>Merek terdaftar</strong><span>No. {escape(SITE["merek"])}, berlaku 10 tahun sejak {escape(SITE["merek_terbit"])}.</span></li>
@@ -945,15 +945,15 @@ def halaman_kontak():
 
     return kepala(
         "Kontak dan pembayaran, Djamoe Damar",
-        "Nomor WhatsApp, alamat rumah, jam buka, pembayaran DANA, GoPay, dan QRIS Djamoe Damar di Talaga Bestari.",
+        "Nomor WhatsApp, alamat produksi, jam buka, pembayaran DANA, GoPay, dan QRIS Djamoe Damar di Talaga Bestari.",
         "kontak",
         "/kontak/",
     ) + f"""
 <div class="page-head">
   <div class="wrap">
     <p class="label" data-nomor="01">Kontak</p>
-    <h1>Pesan, bayar, lalu ambil atau kirim.</h1>
-    <p>Semua pesanan diproses lewat WhatsApp supaya varian, jumlah, dan waktu pengambilan bisa langsung dikonfirmasi.</p>
+    <h1>Pesan, bayar, lalu jamu diantar atau dikirim.</h1>
+    <p>Semua pesanan diproses lewat WhatsApp supaya varian, jumlah, dan waktu antar bisa langsung dikonfirmasi.</p>
   </div>
 </div>
 <section class="kontak">
@@ -961,7 +961,7 @@ def halaman_kontak():
     <div class="kontak__kolom">
       {kartu_wa}
       <div class="kartu-info">
-        <h2>Alamat rumah</h2>
+        <h2>Alamat produksi</h2>
         <address>{alamat_html()}</address>
         <p>{escape(SITE["jam"])}.</p>
         <p><a class="tautan" href="{escape(SITE["maps"])}">Buka Google Maps</a></p>
